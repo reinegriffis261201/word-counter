@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Word Counter — count words, characters, sentences and paragraphs, with reading time and the most used words. Everything runs in your browser.">
+  <title>Word Counter — Words, characters &amp; reading time</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <span class="badge">✏️ Text tools · No account needed</span>
+      <h1>Word <span>Counter</span></h1>
+      <p>Paste or type any text to count its words, characters, sentences and paragraphs instantly — plus reading time and the words you use most. <br><em>Đếm từ, ký tự, câu, đoạn văn và ước tính thời gian đọc — dán văn bản vào là có kết quả ngay.</em></p>
+      <div class="stats">
+        <div class="stat"><b id="statTexts">0</b><span>texts analysed</span></div>
+        <div class="stat"><b id="statWords">—</b><span>last word count</span></div>
+        <div class="stat"><b id="statChars">—</b><span>last character count</span></div>
+        <div class="stat"><b id="statMinutes">—</b><span>last reading time</span></div>
+      </div>
+    </header>
+
+    <main>
+      <section class="card">
+        <h2>Your text</h2>
+        <div class="field">
+          <label for="textInput">Paste or type your text here</label>
+          <textarea id="textInput" rows="8" placeholder="Type or paste your text here…"></textarea>
+        </div>
+        <div class="btn-row">
+          <button class="btn primary small" id="copyBtn" type="button" disabled>📋 Copy summary</button>
+          <button class="btn small" id="clearBtn" type="button">Clear text</button>
+        </div>
+
+        <div class="result-row">
+          <div>
+            <div class="result" id="wordValue" aria-live="polite">0 words</div>
+            <p class="category" id="wordLabel">Start typing to see the counts</p>
+            <p class="muted" id="charNote"></p>
+            <p class="muted" id="sentenceNote"></p>
+            <p class="muted" id="paraNote"></p>
+            <p class="muted" id="readNote"></p>
+            <p class="muted" id="speakNote"></p>
+          </div>
+        </div>
+
+        <div class="topwords">
+          <h3>Most used words</h3>
+          <ul class="top-list" id="topWordsList">
+            <li class="muted">Nothing to show yet — type at least a few words.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Try an example</h2>
+        <p class="muted">Tap one to load it into the counter.</p>
+        <div class="presets" id="presetList"></div>
+      </section>
+
+      <section class="card">
+        <h2>Recent analyses</h2>
+        <ul class="history" id="historyList">
+          <li class="muted">Nothing analysed yet — your last 5 analyses will show up here.</li>
+        </ul>
+        <button class="btn small" id="clearHistoryBtn" type="button">Clear history</button>
+      </section>
+
+      <section class="card">
+        <h2>Good to know</h2>
+        <ul class="tips">
+          <li>Words are split on spaces and line breaks, so “hello, world” counts as 2 words. Characters are counted with and without spaces.</li>
+          <li>Reading time assumes about 200 words per minute; speaking time about 150 words per minute — both are estimates, not exact.</li>
+          <li>“Most used words” ignores very short words (under 3 letters) and common words like “the”, “and” and “is”, so the list shows what your text is really about.</li>
+          <li>Everything is analysed on your device — no network, no account, nothing leaves your browser.</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      <p>All counting runs locally in this browser — nothing is uploaded, saved, or sent anywhere. No account, no API key.</p>
+    </footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
